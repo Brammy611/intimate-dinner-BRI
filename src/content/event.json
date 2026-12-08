@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Intimate Dinner Merchant Lucky Ride — Area Regional Office Semarang",
+    "description": "Senin, 14 Desember 2026 · 18.30 WIB · Pandanaran Ballroom, Padma Hotel Semarang"
+  },
+  "opening": {
+    "titleTop": "INTIMATE DINNER",
+    "titleMain": ["MERCHANT", "LUCKY RIDE"],
+    "subtitle": "Area Regional Office Semarang",
+    "label": "INVITATION"
+  },
+  "hero": {
+    "greeting": "Kepada Yth. Bapak/Ibu",
+    "fallbackName": "Bapak/Ibu Tamu Undangan",
+    "intro": "Dengan hormat, Kami mengundang Bapak/Ibu untuk berkenan hadir pada acara:",
+    "eventName": "INTIMATE DINNER MERCHANT LUCKY RIDE AREA REGIONAL OFFICE SEMARANG",
+    "closing": "Sebuah malam apresiasi bagi para merchant mitra BRI, untuk merayakan kebersamaan dan perjalanan Lucky Ride bersama."
+  },
+  "event": {
+    "title": "Waktu & Tempat",
+    "startsAt": "2026-12-14T18:30:00+07:00",
+    "dateLabel": "Senin, 14 Desember 2026",
+    "timeLabel": "Pukul 18.30 WIB – Selesai",
+    "address": "Pandanaran Ballroom Lt. 1, Padma Hotel Semarang Jl. Sultan Agung No.86, Kec. Candisari, Kota Semarang, Jawa Tengah"
+  },
+  "dressCode": {
+    "title": "Dress Code",
+    "style": "Smart Casual",
+    "countdownTitle": "Menuju Malam Istimewa",
+    "countdownDoneLabel": "Acara sedang berlangsung"
+  },
+  "rundown": {
+    "title": "Rundown",
+    "items": [
+      { "waktu": "18.00-18.30", "agenda": "Persiapan Acara & Registrasi" },
+      { "waktu": "18.30-18.40", "agenda": "Greeting MC & Food Parade" },
+      { "waktu": "18.40-19.50", "agenda": "Makan Malam Bersama" },
+      { "waktu": "19.50-20.00", "agenda": "Pembukaan MC" },
+      { "waktu": "20.00-20.15", "agenda": "Speech CEO BRI Regional Office Semarang" },
+      { "waktu": "20.15-20.30", "agenda": "Kick Off & Reveal Hadiah" },
+      { "waktu": "20.30-20.55", "agenda": "Doorprize" },
+      { "waktu": "20.55", "agenda": "Live Music Performance & Closing" }
+    ]
+  },
+  "performance": {
+    "title": "Special Performance",
+    "name": "Sianne AW",
+    "role": "Penyanyi"
+  },
+  "maps": {
+    "title": "Temui Kami di",
+    "address": "Pandanaran Ballroom Lt. 1 – Padma Hotel Semarang Jl. Sultan Agung No.86, Kec. Candisari, Kota Semarang, Jawa Tengah",
+    "query": "Padma Hotel Semarang, Jl. Sultan Agung No.86, Semarang",
+    "buttonLabel": "Petunjuk Arah"
+  },
+  "closing": {
+    "message": "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu berkenan hadir. Terima kasih."
+  }
+}
