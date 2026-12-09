@@ -22,7 +22,8 @@ const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8")
 const content = read("../src/content/default-content.json");
 const guests = read("../src/content/seed-guests.json");
 
-const db = createClient(url, key, { auth: { persistSession: false } });
+// Terima juga URL yang di-paste dengan /rest/v1/ di belakangnya
+const db = createClient(new URL(url.trim()).origin, key.trim(), { auth: { persistSession: false } });
 
 const { data: existing, error: readErr } = await db.from("event_content").select("id").eq("id", 1).maybeSingle();
 if (readErr) throw readErr;

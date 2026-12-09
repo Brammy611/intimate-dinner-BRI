@@ -4,13 +4,21 @@ import { requireAdmin } from "@/lib/auth";
 import { getEventContent } from "@/lib/data";
 import { getStore } from "@/lib/db";
 import { GuestManager } from "./GuestManager";
+import { DbError } from "./DbError";
 import { PanelSkeleton } from "./PanelSkeleton";
 
 export const metadata: Metadata = { title: "Daftar Tamu" };
 
 async function GuestsPanel() {
   await requireAdmin();
-  const [guests, content] = await Promise.all([getStore().listGuests(), getEventContent()]);
+  let guests;
+  try {
+    guests = await getStore().listGuests();
+  } catch (err) {
+    console.error(err);
+    return <DbError error={err} />;
+  }
+  const content = await getEventContent();
   return (
     <GuestManager
       guests={guests}

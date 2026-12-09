@@ -19,7 +19,9 @@ async function run(fn: () => Promise<string | void>): Promise<ActionResult> {
   } catch (err) {
     if (err instanceof ValidationError) return { ok: false, error: err.message };
     console.error(err);
-    return { ok: false, error: "Gagal menyimpan. Coba lagi atau cek koneksi database." };
+    // Hanya admin yang sudah login yang melihat pesan ini, jadi detail error aman ditampilkan
+    const detail = err instanceof Error ? err.message : String(err);
+    return { ok: false, error: `Gagal menyimpan: ${detail}` };
   }
 }
 
