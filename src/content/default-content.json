@@ -55,5 +55,8 @@
   },
   "closing": {
     "message": "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu berkenan hadir. Terima kasih."
+  },
+  "share": {
+    "waTemplate": "Yth. Bapak/Ibu {nama},\n\nDengan hormat, kami mengundang Bapak/Ibu untuk hadir pada acara Intimate Dinner Merchant Lucky Ride Area Regional Office Semarang, Senin, 14 Desember 2026 pukul 18.30 WIB di Padma Hotel Semarang.\n\nUndangan lengkap:\n{link}\n\nTerima kasih."
   }
 }

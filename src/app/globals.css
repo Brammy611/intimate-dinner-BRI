@@ -37,6 +37,60 @@ body {
     background: linear-gradient(90deg, #1f80d6, #3aa9e3);
   }
 
+  /* ---- Admin ---- */
+  .admin-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-slate-300);
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-slate-800);
+    outline: none;
+  }
+  .admin-input:focus {
+    border-color: var(--bri-blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bri-blue) 20%, transparent);
+  }
+  .admin-btn,
+  .admin-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+  .admin-btn {
+    border: 1px solid var(--color-slate-300);
+    background: #fff;
+    color: var(--color-slate-700);
+  }
+  .admin-btn:hover {
+    background: var(--color-slate-100);
+  }
+  .admin-btn-primary {
+    background: var(--bri-blue);
+    color: #fff;
+  }
+  .admin-btn-primary:hover {
+    background: color-mix(in srgb, var(--bri-blue) 88%, black);
+  }
+  .admin-btn:disabled,
+  .admin-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .admin-card {
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    outline: 1px solid var(--color-slate-200);
+  }
+
   /* Judul section */
   .section-title {
     font-weight: 800;

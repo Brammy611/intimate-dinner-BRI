@@ -1,4 +1,4 @@
-import { event } from "@/content";
+import { getEventContent } from "@/lib/data";
 import { Opening } from "./sections/Opening";
 import { Hero } from "./sections/Hero";
 import { EventInfo } from "./sections/EventInfo";
@@ -13,7 +13,10 @@ type Props = {
   token: Promise<string | string[] | undefined>;
 };
 
-export function Invitation({ token }: Props) {
+export async function Invitation({ token }: Props) {
+  // Di-cache ("use cache"), jadi tetap masuk ke static shell
+  const event = await getEventContent();
+
   return (
     <main className="overflow-x-clip">
       <Opening content={event.opening} />

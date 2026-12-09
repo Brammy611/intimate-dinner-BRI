@@ -1,5 +1,7 @@
+import { after, connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { findGuest, type EventContent, type Guest } from "@/content";
+import type { EventContent, PublicGuest } from "@/content";
+import { getPublicGuest, markGuestOpened } from "@/lib/data";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 
@@ -9,7 +11,7 @@ type Props = {
   token: Promise<string | string[] | undefined>;
 };
 
-function GuestCard({ guest, fallbackName }: { guest?: Guest; fallbackName: string }) {
+function GuestCard({ guest, fallbackName }: { guest?: PublicGuest; fallbackName: string }) {
   return (
     <>
       <h1 className="mt-5 font-display text-[clamp(2.25rem,1.6rem+3vw,4.25rem)] font-extrabold leading-[1.12] text-balance break-words">
@@ -34,8 +36,17 @@ async function GuestFromToken({
   token: Props["token"];
   fallbackName: string;
 }) {
-  const guest = findGuest(await token);
-  return <GuestCard guest={guest} fallbackName={fallbackName} />;
+  // Selalu dirender saat request (bukan saat build) agar "dibuka_pada" tercatat
+  // ketika tamu benar-benar membuka link, juga untuk link /<token>.
+  await connection();
+  const raw = await token;
+  const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
+  const guest = await getPublicGuest(value);
+  if (guest && value) {
+    // Catat "dibuka_pada" setelah respons terkirim, tidak memperlambat halaman
+    after(() => markGuestOpened(value));
+  }
+  return <GuestCard guest={guest ?? undefined} fallbackName={fallbackName} />;
 }
 
 function Quote({ children }: { children: ReactNode }) {

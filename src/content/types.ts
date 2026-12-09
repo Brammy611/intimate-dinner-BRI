@@ -1,11 +1,26 @@
 export type Guest = {
-  /** Token acak 6–8 karakter, unik per tamu */
+  id: string;
+  /** Token acak, unik per tamu (dipakai di link ?to=) */
   token: string;
   nama: string;
-  jabatan?: string;
-  instansi?: string;
-  no_hp?: string;
+  jabatan: string | null;
+  instansi: string | null;
+  no_hp: string | null;
+  /** Waktu link pertama kali dibuka (ISO) */
+  dibuka_pada: string | null;
+  created_at: string;
 };
+
+/** Data yang bisa diisi admin untuk satu tamu */
+export type GuestInput = {
+  nama: string;
+  jabatan: string | null;
+  instansi: string | null;
+  no_hp: string | null;
+};
+
+/** Data tamu yang aman ditampilkan di halaman undangan publik */
+export type PublicGuest = Pick<Guest, "nama" | "jabatan" | "instansi">;
 
 export type RundownItem = {
   /** Mis. "18.00-18.30" atau "20.55" */
@@ -65,5 +80,9 @@ export type EventContent = {
   };
   closing: {
     message: string;
+  };
+  share: {
+    /** Template pesan WhatsApp. Placeholder: {nama} {jabatan} {instansi} {link} */
+    waTemplate: string;
   };
 };

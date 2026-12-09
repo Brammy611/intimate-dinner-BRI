@@ -28,21 +28,42 @@ npm run dev
 
 Kotak dekoratif di sudut ada di `src/components/Section.tsx`; animasi masuk di `Reveal.tsx`.
 
-## Mengubah konten (tanpa menyentuh komponen)
+## Admin & database (Supabase)
 
-- **Teks acara, rundown, alamat, countdown** → `src/content/event.json`
-  (`event.startsAt` dipakai countdown, format ISO dengan `+07:00` = WIB).
-- **Daftar tamu** → `src/content/guests.json` (`token`, `nama`, `jabatan?`, `instansi?`, `no_hp?`).
-  Jabatan/instansi kosong otomatis disembunyikan; token tidak dikenal → "Bapak/Ibu Tamu Undangan".
+Halaman **/admin** (login kata sandi) untuk:
 
-### Membuat token & link dari CSV
+- **Daftar Tamu** — tambah/edit/hapus, impor CSV (`nama,jabatan,instansi,no_hp`), ekspor CSV + link,
+  salin link, salin pesan / buka WhatsApp, status "sudah dibuka", buat ulang link.
+- **Konten & Rundown** — semua teks undangan, tanggal countdown (WIB), rundown (tambah/hapus/urutkan),
+  alamat & pencarian Google Maps, template pesan WhatsApp.
 
-```bash
-node scripts/generate-guests.mjs tamu.csv https://domain-undangan.com
-```
+Perubahan langsung tampil di undangan setelah disimpan (cache diperbarui via `updateTag`).
 
-CSV berheader `nama,jabatan,instansi,no_hp`. Skrip menulis `guests.json` (token acak 6 karakter,
-token lama dipertahankan berdasarkan nama) dan mencetak link per tamu.
+### Setup Supabase
+
+1. Buat project di https://supabase.com.
+2. SQL Editor → jalankan isi `supabase/schema.sql`.
+3. Salin `.env.example` ke `.env.local`, isi `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
+   (Project Settings → API), `ADMIN_PASSWORD`, dan `SESSION_SECRET`.
+4. Isi data awal (konten bawaan + contoh tamu):
+   ```bash
+   node --env-file=.env.local scripts/seed-supabase.mjs
+   ```
+5. `npm run dev` → buka http://localhost:3000/admin.
+
+Keamanan: tabel memakai RLS tanpa policy publik, dan hanya server (service role key) yang
+mengakses database. Daftar tamu tidak bisa dibaca dari browser. Setiap server action admin
+memeriksa sesi login sendiri.
+
+Tanpa env Supabase, aplikasi berjalan di **mode lokal** (data di `.data/store.json`),
+cocok untuk development saja.
+
+### Struktur data
+
+- `src/content/default-content.json` — konten bawaan (seed & cadangan jika DB kosong).
+- `src/content/seed-guests.json` — contoh tamu untuk seed.
+- `src/lib/db/` — penyimpanan Supabase / lokal; `src/lib/data.ts` — pembacaan ter-cache untuk halaman publik.
+- `src/app/admin/` — halaman & server action admin.
 
 ## Asset & referensi
 
@@ -55,5 +76,5 @@ token lama dipertahankan berdasarkan nama) dan mencetak link per tamu.
 
 ## Deploy
 
-Set env `NEXT_PUBLIC_SITE_URL=https://domain-undangan.com` agar gambar pratinjau (Open Graph)
-benar saat link dibagikan di WhatsApp. Halaman sudah `noindex`.
+Isi semua variabel di `.env.example` pada hosting (mis. Vercel → Settings → Environment Variables).
+`NEXT_PUBLIC_SITE_URL` dipakai untuk link tamu & gambar pratinjau WhatsApp. Halaman sudah `noindex`.

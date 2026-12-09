@@ -1,17 +1,23 @@
-import eventJson from "./event.json";
-import guestsJson from "./guests.json";
-import type { EventContent, Guest } from "./types";
+import defaultContentJson from "./default-content.json";
+import seedGuestsJson from "./seed-guests.json";
+import type { EventContent, GuestInput } from "./types";
 
-export type { EventContent, Guest, RundownItem } from "./types";
+export type {
+  EventContent,
+  Guest,
+  GuestInput,
+  PublicGuest,
+  RundownItem,
+} from "./types";
 
-export const event: EventContent = eventJson;
-export const guests: Guest[] = guestsJson;
+/** Konten bawaan: dipakai sebagai seed dan cadangan jika database kosong/tidak tersedia */
+export const defaultContent: EventContent = defaultContentJson;
 
-const byToken = new Map(guests.map((g) => [g.token, g]));
-
-/** Token tidak dikenal / kosong → undefined (tampil sapaan umum) */
-export function findGuest(token: string | string[] | undefined): Guest | undefined {
-  const value = Array.isArray(token) ? token[0] : token;
-  if (!value) return undefined;
-  return byToken.get(value.trim());
-}
+/** Contoh tamu untuk seed awal */
+export const seedGuests: (GuestInput & { token: string })[] = seedGuestsJson.map((g) => ({
+  token: g.token,
+  nama: g.nama,
+  jabatan: ("jabatan" in g && g.jabatan) || null,
+  instansi: g.instansi ?? null,
+  no_hp: null,
+}));
